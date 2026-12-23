@@ -31,7 +31,7 @@ import wod.blbackport.world.BLSpawns;
  * Betweenlands shader compatibility (moved from WoDCompat 1.55). Config: config/thebetweenlands/wodblbackport.cfg.
  */
 @Mod(modid = WoDBetweenlandsBackport.MODID, name = "WoD Betweenlands Backport", version = "0.150",
-        dependencies = "required-after:thebetweenlands;after:battlegear2")
+    dependencies = "required-after:thebetweenlands;after:battlegear2")
 public class WoDBetweenlandsBackport {
 
     public static final String MODID = "wodblbackport";
@@ -101,45 +101,46 @@ public class WoDBetweenlandsBackport {
         wod.blbackport.block.Waystone.loadConfig(config);
         wod.blbackport.compat.MfqmMireRing.init(config); // 0.128: moved from WoDCompat
         wod.blbackport.block.Simulacrum.outsideBetweenlands = config.getBoolean("Simulacra Outside Betweenlands", "general", false,
-                "Simulacrum statues (with their offering table and fuel) also work outside the Betweenlands. false = only in the Betweenlands.");
+            "Simulacrum statues (with their offering table and fuel) also work outside the Betweenlands. false = only in the Betweenlands.");
         wod.blbackport.entity.EntityThem.warpInterval = config.getInt("Them Warp Interval", "general", 200, 0, 72000,
-                "Simulacrum effect 'Them': ticks a player spends near the figures for one temporary Thaumcraft warp (only with Thaumcraft; 0 = no warp).");
+            "Simulacrum effect 'Them': ticks a player spends near the figures for one temporary Thaumcraft warp (only with Thaumcraft; 0 = no warp).");
         wod.blbackport.entity.EntityThem.decayInterval = config.getInt("Them Decay Heal Interval", "general", 200, 0, 72000,
-                "Simulacrum effect 'Them': ticks near the figures for 2 points of Betweenlands decay healed, as a Sap Ball (0 = off).");
+            "Simulacrum effect 'Them': ticks near the figures for 2 points of Betweenlands decay healed, as a Sap Ball (0 = off).");
         wod.blbackport.entity.EntityThem.chargeCrystals = config.getBoolean("Them Charge Life Crystals", "general", true,
-                "Simulacrum effect 'Them': Betweenlands life crystals in the inventory regain one point of wear per second while the figures are near.");
+            "Simulacrum effect 'Them': Betweenlands life crystals in the inventory regain one point of wear per second while the figures are near.");
         if (config.hasKey("client", "Them Screen Wobble")) config.getCategory("client").remove("Them Screen Wobble"); // 0.129: shader now
         float themDistortion = config.getFloat("Them Screen Distortion", "client", 0.6F, 0.0F, 1.0F,
-                "Simulacrum effect 'Them': strength of the screen distortion (a post shader like the DimDoors monolith gaze, without the red) when a figure is next to you; 1 = as strong as the monolith, 0 = off.");
+            "Simulacrum effect 'Them': strength of the screen distortion (a post shader like the DimDoors monolith gaze, without the red) when a figure is next to you; 1 = as strong as the monolith, 0 = off.");
         if (event.getSide().isClient()) wod.blbackport.client.ThemEffects.maxStrength = themDistortion; // WoD: client class, not on a dedicated server
         if (config.hasKey("client", "Draeton Burner Light")) config.getCategory("client").remove("Draeton Burner Light"); // 0.125: removed
         wod.blbackport.entity.draeton.EntityDraeton.betweenlandsOnly = config.getBoolean("Draeton Betweenlands Only", "general", true,
-                "The Draeton flies only in the Betweenlands (the burner doesn't light and the pullers don't pull anywhere else). false = it flies in every dimension.");
+            "The Draeton flies only in the Betweenlands (the burner doesn't light and the pullers don't pull anywhere else). false = it flies in every dimension.");
         // WoD (merge step 2): the BL fixes of WoDCompat moved into the mod
         thebetweenlands.wod.DruidCircles.init(config);
         // WoD (merge step 3): cascades and chunks they leave loaded
         thebetweenlands.wod.PendingRuins.init(config);
         thebetweenlands.wod.CragrockTowers.init(config);
+        thebetweenlands.wod.WightFortresses.init(config);
         thebetweenlands.wod.DeferredFeatures.init(config);
         if (thebetweenlands.wod.DeferredFeatures.enabled) cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new thebetweenlands.wod.DeferredFeatures.Ticker());
         if (thebetweenlands.wod.PendingRuins.enabled) cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new thebetweenlands.wod.PendingRuins.Ticker());
         thebetweenlands.world.feature.gen.WorldGenMinableBetweenlands.skipUnloaded = config.getBoolean("Ore Veins Skip Unloaded Chunks", "worldgen", true,
-                "Betweenlands ore veins do not place blocks in chunks that are not loaded (instead of loading and generating them: cascading world generation). "
-                        + "A big vein (sulfur, swamp dirt, limestone) at the edge of the generated area may come out cut.");
+            "Betweenlands ore veins do not place blocks in chunks that are not loaded (instead of loading and generating them: cascading world generation). "
+                + "A big vein (sulfur, swamp dirt, limestone) at the edge of the generated area may come out cut.");
         if (thebetweenlands.wod.OrphanChunkUnloader.init(config)) cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(thebetweenlands.wod.OrphanChunkUnloader.INSTANCE);
         if (event.getSide().isClient() && thebetweenlands.wod.BetweenlandsWaterGravity.shouldRegister(config.getBoolean("Betweenlands Water Gravity", "client", true,
-                "Restore the gravity of the original Betweenlands water, which AquaAcrobatics lowers (only with AquaAcrobatics)."))) {
+            "Restore the gravity of the original Betweenlands water, which AquaAcrobatics lowers (only with AquaAcrobatics)."))) {
             cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new thebetweenlands.wod.BetweenlandsWaterGravity());
         }
         wod.blbackport.content.DraetonItems.sulfurFuel = config.getInt("Draeton Sulfur Fuel", "general", 1200, 1, 24000,
-                "Draeton burner fuel per sulfur (BL, MineFantasy 2 or an ore name with sulfur). The burner burns 1 a tick plus 1 per leak, holds 24000.");
+            "Draeton burner fuel per sulfur (BL, MineFantasy 2 or an ore name with sulfur). The burner burns 1 a tick plus 1 per leak, holds 24000.");
 
         undyingEmber = new Item().setUnlocalizedName(MODID + ".undyingEmber").setTextureName(MODID + ":undying_ember")
-                .setCreativeTab(BLCreativeTabs.items);
+            .setCreativeTab(BLCreativeTabs.items);
         GameRegistry.registerItem(undyingEmber, "undyingEmber");
         // stage 5: Shambler loot (1.12: grappling hook and fishing spear material, both not in 1.7.10)
         shamblerTongue = new Item().setUnlocalizedName(MODID + ".shamblerTongue").setTextureName(MODID + ":shambler_tongue")
-                .setCreativeTab(BLCreativeTabs.items);
+            .setCreativeTab(BLCreativeTabs.items);
         GameRegistry.registerItem(shamblerTongue, "shamblerTongue");
         // stage 5: Wild Emberling loot (1.12 octine nugget, 9 <-> 1 octine ingot as 1.12)
         octineNugget = new Item().setUnlocalizedName(MODID + ".octineNugget").setTextureName(MODID + ":octine_nugget").setCreativeTab(BLCreativeTabs.items);
@@ -167,15 +168,15 @@ public class WoDBetweenlandsBackport {
         // Battlegear interfaces) while defining this class, and without Battlegear 2 the mod did not even construct.
         try {
             ancientBattleAxe = bg2 ? (net.minecraft.item.Item) Class.forName("wod.blbackport.item.ItemAncientBattleAxeBG2").newInstance()
-                    : new wod.blbackport.item.ItemAncientBattleAxe();
+                : new wod.blbackport.item.ItemAncientBattleAxe();
         } catch (Exception e) {
             throw new RuntimeException("[WoDBLBackport] Ancient battle axe", e);
         }
         GameRegistry.registerItem(ancientBattleAxe, "ancientBattleAxe");
         GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(syrmoriteNugget, 9),
-                thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.SYRMORITE_INGOT, 1));
+            thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.SYRMORITE_INGOT, 1));
         GameRegistry.addShapedRecipe(thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.SYRMORITE_INGOT, 1),
-                "###", "###", "###", '#', syrmoriteNugget);
+            "###", "###", "###", '#', syrmoriteNugget);
         // stage 5: slingshot (1.12 ItemSimpleSlingshot, shoots betweenstone pebbles); recipe 1.12: rope _ rope / _ stick _
         simpleSlingshot = new wod.blbackport.item.ItemSimpleSlingshot();
         GameRegistry.registerItem(simpleSlingshot, "simpleSlingshot");
@@ -189,12 +190,12 @@ public class WoDBetweenlandsBackport {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new wod.blbackport.entity.EntityChiromawBarb.Events());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new wod.blbackport.entity.EntityChiromawBarb.HitLog());
         GameRegistry.addShapedRecipe(new net.minecraft.item.ItemStack(simpleSlingshot), "r r", " s ",
-                'r', thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.SWAMP_REED_ROPE, 1),
-                's', thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.WEEDWOOD_STICK, 1));
+            'r', thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.SWAMP_REED_ROPE, 1),
+            's', thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.WEEDWOOD_STICK, 1));
         GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(octineNugget, 9),
-                thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.OCTINE_INGOT, 1));
+            thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.OCTINE_INGOT, 1));
         GameRegistry.addShapedRecipe(thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.OCTINE_INGOT, 1),
-                "###", "###", "###", '#', octineNugget);
+            "###", "###", "###", '#', octineNugget);
         // fuel: 10000 ticks = 50 items (1.12 FuelHandler: 20000, halved at the author's request)
         GameRegistry.registerFuelHandler(new cpw.mods.fml.common.IFuelHandler() {
             @Override
@@ -216,7 +217,7 @@ public class WoDBetweenlandsBackport {
         GameRegistry.registerWorldGenerator(new PebbleGenerator(), 10);
         // author's recipe: 4 pebbles (2x2) -> Cragrock (genericStone meta 1)
         GameRegistry.addShapedRecipe(new net.minecraft.item.ItemStack(thebetweenlands.blocks.BLBlockRegistry.genericStone, 1, 1),
-                "PP", "PP", 'P', betweenstonePebble);
+            "PP", "PP", 'P', betweenstonePebble);
 
         // stage 1B: barnacles (decor + food, grow on tarred Hearthgrove logs)
         barnacle = GameRegistry.registerBlock(new wod.blbackport.block.BlockBarnacle(false), null, "barnacle");
@@ -224,24 +225,24 @@ public class WoDBetweenlandsBackport {
         barnacleLarvae = new wod.blbackport.item.ItemBarnacleLarvae();
         GameRegistry.registerItem(barnacleLarvae, "barnacleLarvae");
         barnacleFlesh = new net.minecraft.item.ItemFood(1, 0.2F, false).setUnlocalizedName(MODID + ".barnacleFlesh")
-                .setTextureName(MODID + ":barnacle").setCreativeTab(BLCreativeTabs.items);
+            .setTextureName(MODID + ":barnacle").setCreativeTab(BLCreativeTabs.items);
         GameRegistry.registerItem(barnacleFlesh, "barnacleFlesh");
         barnacleFleshCooked = new net.minecraft.item.ItemFood(2, 0.3F, false).setUnlocalizedName(MODID + ".barnacleFleshCooked")
-                .setTextureName(MODID + ":barnacle_cooked").setCreativeTab(BLCreativeTabs.items);
+            .setTextureName(MODID + ":barnacle_cooked").setCreativeTab(BLCreativeTabs.items);
         GameRegistry.registerItem(barnacleFleshCooked, "barnacleFleshCooked");
         GameRegistry.addSmelting(barnacleFlesh, new net.minecraft.item.ItemStack(barnacleFleshCooked), 0.35F);
 
         // stage 1B: Nibbletwig (Swamplands) and Hearthgrove (Patchy Islands) trees with planks and derived blocks
         nibbletwigLog = GameRegistry.registerBlock(new wod.blbackport.block.BlockNibbletwigLog(), wod.blbackport.item.ItemBlockBackportLog.class, "nibbletwigLog");
         nibbletwigSapling = GameRegistry.registerBlock(new wod.blbackport.block.BlockBackportSapling("nibbletwigSapling", "nibbletwig/sapling",
-                new wod.blbackport.world.gen.WorldGenNibbletwigTree(true)), "nibbletwigSapling");
+            new wod.blbackport.world.gen.WorldGenNibbletwigTree(true)), "nibbletwigSapling");
         nibbletwigLeaves = GameRegistry.registerBlock(new wod.blbackport.block.BlockBackportLeaves("nibbletwigLeaves", "nibbletwig/leaves")
-                .setSapling(nibbletwigSapling), "nibbletwigLeaves");
+            .setSapling(nibbletwigSapling), "nibbletwigLeaves");
         hearthgroveLog = GameRegistry.registerBlock(new wod.blbackport.block.BlockHearthgroveLog(), wod.blbackport.item.ItemBlockBackportLog.class, "hearthgroveLog");
         hearthgroveSapling = GameRegistry.registerBlock(new wod.blbackport.block.BlockBackportSapling("hearthgroveSapling", "hearthgrove/sapling",
-                new wod.blbackport.world.gen.WorldGenHearthgroveTree(true)), "hearthgroveSapling");
+            new wod.blbackport.world.gen.WorldGenHearthgroveTree(true)), "hearthgroveSapling");
         hearthgroveLeaves = GameRegistry.registerBlock(new wod.blbackport.block.BlockBackportLeaves("hearthgroveLeaves", "hearthgrove/leaves")
-                .setSapling(hearthgroveSapling), "hearthgroveLeaves");
+            .setSapling(hearthgroveSapling), "hearthgroveLeaves");
         wod.blbackport.content.BackportWoods.nibbletwig = wod.blbackport.content.BackportWoods.register("nibbletwig", nibbletwigLog, nibbletwigLeaves, nibbletwigSapling);
         wod.blbackport.content.BackportWoods.hearthgrove = wod.blbackport.content.BackportWoods.register("hearthgrove", hearthgroveLog, hearthgroveLeaves, hearthgroveSapling);
         wod.blbackport.content.BackportWoods.recipes(wod.blbackport.content.BackportWoods.nibbletwig, new int[]{0});
@@ -249,9 +250,9 @@ public class WoDBetweenlandsBackport {
         wod.blbackport.content.BackportWoods.hearthgroveExtras();
         // 1.12 rotten planks set from the 1.7.10 rotten Weedwood bark (log 1 -> 4 planks, the rest as for any planks)
         wod.blbackport.content.BackportWoods.rotten = wod.blbackport.content.BackportWoods.register("rotten",
-                thebetweenlands.blocks.BLBlockRegistry.rottenWeedwoodBark, null, null);
+            thebetweenlands.blocks.BLBlockRegistry.rottenWeedwoodBark, null, null);
         GameRegistry.addShapedRecipe(new net.minecraft.item.ItemStack(wod.blbackport.content.BackportWoods.rotten.planks, 4), "#", '#',
-                new net.minecraft.item.ItemStack(thebetweenlands.blocks.BLBlockRegistry.rottenWeedwoodBark, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
+            new net.minecraft.item.ItemStack(thebetweenlands.blocks.BLBlockRegistry.rottenWeedwoodBark, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
         wod.blbackport.content.BackportWoods.derivedRecipes(wod.blbackport.content.BackportWoods.rotten);
         // 1.12 cave decor: Lyestone (moss and lichen are the 1.7.10 wallPlants)
         lyestone = GameRegistry.registerBlock(new wod.blbackport.block.BlockLyestone(), "lyestone");
@@ -266,7 +267,7 @@ public class WoDBetweenlandsBackport {
         nibblestick = new wod.blbackport.item.ItemNibblestick();
         GameRegistry.registerItem(nibblestick, "nibblestick");
         GameRegistry.addShapedRecipe(new net.minecraft.item.ItemStack(nibblestick, 4), "#", "#", '#',
-                new net.minecraft.item.ItemStack(nibbletwigLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
+            new net.minecraft.item.ItemStack(nibbletwigLog, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
         GameRegistry.registerWorldGenerator(new wod.blbackport.world.BackportDecorator(), 11);
         // end of stage 1B: 1.12 Coarse Swamp Dirt (Swamplands filler and patches, chunk generation)
         coarseSwampDirt = GameRegistry.registerBlock(new wod.blbackport.block.BlockCoarseSwampDirt(), "coarseSwampDirt");
@@ -276,17 +277,17 @@ public class WoDBetweenlandsBackport {
         wod.blbackport.content.CragrockVariants.register(); // stage 4B: cracked and mossy cragrock bricks and tiles
         // stage 4C: simulacra (decoration only)
         simulacrumDeepman = GameRegistry.registerBlock(new wod.blbackport.block.BlockSimulacrum("simulacrumDeepman", "deepman", 0,
-                net.minecraft.block.material.Material.rock, Block.soundTypeStone, "pickaxe"), wod.blbackport.block.BlockSimulacrum.ItemSimulacrum.class, "simulacrumDeepman");
+            net.minecraft.block.material.Material.rock, Block.soundTypeStone, "pickaxe"), wod.blbackport.block.BlockSimulacrum.ItemSimulacrum.class, "simulacrumDeepman");
         simulacrumLakeCavern = GameRegistry.registerBlock(new wod.blbackport.block.BlockSimulacrum("simulacrumLakeCavern", "lake_cavern", 1,
-                net.minecraft.block.material.Material.rock, Block.soundTypeStone, "pickaxe"), wod.blbackport.block.BlockSimulacrum.ItemSimulacrum.class, "simulacrumLakeCavern");
+            net.minecraft.block.material.Material.rock, Block.soundTypeStone, "pickaxe"), wod.blbackport.block.BlockSimulacrum.ItemSimulacrum.class, "simulacrumLakeCavern");
         simulacrumRootman = GameRegistry.registerBlock(new wod.blbackport.block.BlockSimulacrum("simulacrumRootman", "rootman", 2,
-                net.minecraft.block.material.Material.wood, Block.soundTypeWood, "axe"), wod.blbackport.block.BlockSimulacrum.ItemSimulacrum.class, "simulacrumRootman");
+            net.minecraft.block.material.Material.wood, Block.soundTypeWood, "axe"), wod.blbackport.block.BlockSimulacrum.ItemSimulacrum.class, "simulacrumRootman");
         // stage 2B: Anadia food, remains, fish oil, treated woods
         anadiaMeatRaw = new net.minecraft.item.ItemFood(2, 0.2F, false).setUnlocalizedName(MODID + ".anadiaMeatRaw")
-                .setTextureName(MODID + ":anadia_meat_raw").setCreativeTab(BLCreativeTabs.items);
+            .setTextureName(MODID + ":anadia_meat_raw").setCreativeTab(BLCreativeTabs.items);
         GameRegistry.registerItem(anadiaMeatRaw, "anadiaMeatRaw");
         anadiaMeatCooked = new net.minecraft.item.ItemFood(4, 0.4F, false).setUnlocalizedName(MODID + ".anadiaMeatCooked")
-                .setTextureName(MODID + ":anadia_meat_cooked").setCreativeTab(BLCreativeTabs.items);
+            .setTextureName(MODID + ":anadia_meat_cooked").setCreativeTab(BLCreativeTabs.items);
         GameRegistry.registerItem(anadiaMeatCooked, "anadiaMeatCooked");
         GameRegistry.addSmelting(anadiaMeatRaw, new net.minecraft.item.ItemStack(anadiaMeatCooked), 0.35F);
         wod.blbackport.content.TreatedWoods.register();
@@ -299,9 +300,9 @@ public class WoDBetweenlandsBackport {
         GameRegistry.registerBlock(glowingGoopBlock, wod.blbackport.item.ItemGlowingGoop.class, "glowingGoop");
         glowingGoop = Item.getItemFromBlock(glowingGoopBlock); // getItemFromBlock
         GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(glowingGoopBlock, 4),
-                thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.SLUDGE_BALL, 1),
-                thebetweenlands.items.herblore.ItemGenericCrushed.createStack(
-                        thebetweenlands.items.herblore.ItemGenericCrushed.EnumItemGenericCrushed.GROUND_BULB_CAPPED_MUSHROOM));
+            thebetweenlands.items.misc.ItemGeneric.createStack(thebetweenlands.items.misc.ItemGeneric.EnumItemGeneric.SLUDGE_BALL, 1),
+            thebetweenlands.items.herblore.ItemGenericCrushed.createStack(
+                thebetweenlands.items.herblore.ItemGenericCrushed.EnumItemGenericCrushed.GROUND_BULB_CAPPED_MUSHROOM));
 
         int id = 0;
         EntityRegistry.registerModEntity(EntityEmberlingShaman.class, "emberlingShaman", id++, this, 64, 3, true);
@@ -391,7 +392,7 @@ public class WoDBetweenlandsBackport {
         wod.blbackport.entity.EntityChiromawGreeblingRider.MATRIARCH = wod.blbackport.entity.EntityChiromawMatriarch.class;
         cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new wod.blbackport.entity.SwarmedState()); // swarmed players, both sides
         rootPod = GameRegistry.registerBlock(new wod.blbackport.block.BlockBackportSapling("rootPod", "root_pod",
-                new wod.blbackport.world.gen.WorldGenRootPodRoots()), "rootPod");
+            new wod.blbackport.world.gen.WorldGenRootPodRoots()), "rootPod");
         // egg meta = mod entity id
         ItemSpawnEggBL.register(0, EntityEmberlingShaman.class, "emberlingShaman", 10763054, 3740177);
         ItemSpawnEggBL.register(2, EntityBoulderSprite.class, "boulderSprite", 7968377, 8884785);
@@ -472,9 +473,9 @@ public class WoDBetweenlandsBackport {
         spiritTreeFaceSmallMaskAnimated = new wod.blbackport.item.ItemSpiritTreeFaceMaskSmallAnimated();
         GameRegistry.registerItem(spiritTreeFaceSmallMaskAnimated, "spiritTreeFaceSmallMaskAnimated");
         thebetweenlands.recipes.misc.AnimatorRecipe.addRecipe(new thebetweenlands.recipes.misc.AnimatorRecipe(
-                new ItemStack(spiritTreeFaceSmallMask), 24, 24, new ItemStack(spiritTreeFaceSmallMaskAnimated))); // 1.12: fuel 24, life 24
+            new ItemStack(spiritTreeFaceSmallMask), 24, 24, new ItemStack(spiritTreeFaceSmallMaskAnimated))); // 1.12: fuel 24, life 24
         spiritTreeSapling = GameRegistry.registerBlock(new wod.blbackport.block.BlockBackportSapling("spiritTreeSapling", "spirit_tree/sapling",
-                new wod.blbackport.world.gen.WorldGenSmallSpiritTree()), wod.blbackport.item.ItemBlockRare.class, "spiritTreeSapling");
+            new wod.blbackport.world.gen.WorldGenSmallSpiritTree()), wod.blbackport.item.ItemBlockRare.class, "spiritTreeSapling");
         net.minecraftforge.oredict.OreDictionary.registerOre("treeSapling", spiritTreeSapling);
         if (cpw.mods.fml.common.Loader.isModLoaded("battlegear2")) wod.blbackport.shield.BLShields.addLateRecipes();
         wod.blbackport.content.DraetonItems.addRecipes(); // 0.116
@@ -520,8 +521,8 @@ public class WoDBetweenlandsBackport {
             GameRegistry.UniqueIdentifier id = GameRegistry.findUniqueIdentifierFor(item);
             // corrodible items too: BL gives corrosion icons (CorrosionTextureStitchHandler) only to items in that list
             if (id != null && MODID.equals(id.modId) && (item.getCreativeTab() == BLCreativeTabs.items // getCreativeTab
-                    || item instanceof thebetweenlands.items.ICorrodible)
-                    && !thebetweenlands.items.BLItemRegistry.ITEMS.contains(item)) {
+                || item instanceof thebetweenlands.items.ICorrodible)
+                && !thebetweenlands.items.BLItemRegistry.ITEMS.contains(item)) {
                 thebetweenlands.items.BLItemRegistry.ITEMS.add(item);
             }
         }
